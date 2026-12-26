@@ -1,0 +1,18 @@
+{
+  "tests": [
+    "__main__.Core.test_crash_before_delivery",
+    "__main__.Core.test_duplicate_and_stale_nack",
+    "__main__.Core.test_minority_never_replies",
+    "__main__.Core.test_old_leader_conflict",
+    "__main__.Core.test_old_term_ack_not_enough",
+    "__main__.Core.test_read_waits_for_majority",
+    "__main__.Core.test_restart_everyone",
+    "__main__.Core.test_retry_cas",
+    "__main__.Core.test_stale_vote_rejected",
+    "__main__.Core.test_vote_survives"
+  ],
+  "count": 10,
+  "ok": true,
+  "processTests": 0,
+  "randomSchedules": 0
+}

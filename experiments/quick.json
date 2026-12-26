@@ -1,0 +1,154 @@
+{
+  "label": "checker only, no protocol schedules",
+  "manual": {
+    "lost_acknowledged": {
+      "status": "violation",
+      "states": 2
+    },
+    "overlap": {
+      "status": "legal",
+      "states": 4,
+      "witness": [
+        {
+          "id": "g",
+          "result": null,
+          "pending": false
+        },
+        {
+          "id": "p",
+          "result": true,
+          "pending": false
+        }
+      ],
+      "omitted": []
+    },
+    "pending_required": {
+      "status": "legal",
+      "states": 3,
+      "witness": [
+        {
+          "id": "w",
+          "result": true,
+          "pending": true
+        },
+        {
+          "id": "r",
+          "result": "A",
+          "pending": false
+        }
+      ],
+      "omitted": []
+    },
+    "pending_cannot_repair_prior_read": {
+      "status": "violation",
+      "states": 1
+    },
+    "pending_omitted": {
+      "status": "legal",
+      "states": 2,
+      "witness": [
+        {
+          "id": "g",
+          "result": null,
+          "pending": false
+        }
+      ],
+      "omitted": [
+        "p"
+      ]
+    },
+    "retry_cas": {
+      "status": "legal",
+      "states": 3,
+      "witness": [
+        {
+          "id": "w",
+          "result": true,
+          "pending": false
+        },
+        {
+          "id": "g",
+          "result": "A",
+          "pending": false
+        }
+      ],
+      "omitted": []
+    },
+    "retry_conflicting": {
+      "status": "violation",
+      "conflicting_replies": [
+        "w"
+      ],
+      "states": 0
+    },
+    "retry_after_timeout": {
+      "status": "legal",
+      "states": 3,
+      "witness": [
+        {
+          "id": "w",
+          "result": true,
+          "pending": false
+        },
+        {
+          "id": "r",
+          "result": "A",
+          "pending": false
+        }
+      ],
+      "omitted": []
+    },
+    "failed_cas": {
+      "status": "legal",
+      "states": 4,
+      "witness": [
+        {
+          "id": "w",
+          "result": true,
+          "pending": false
+        },
+        {
+          "id": "z",
+          "result": false,
+          "pending": false
+        },
+        {
+          "id": "g",
+          "result": "A",
+          "pending": false
+        }
+      ],
+      "omitted": []
+    },
+    "other_key": {
+      "status": "legal",
+      "states": 3,
+      "witness": [
+        {
+          "id": "w",
+          "result": true,
+          "pending": false
+        },
+        {
+          "id": "g",
+          "result": null,
+          "pending": false
+        }
+      ],
+      "omitted": []
+    },
+    "empty": {
+      "status": "legal",
+      "states": 1,
+      "witness": [],
+      "omitted": []
+    }
+  },
+  "malformed_rejected": 5,
+  "unknown_controls": 2,
+  "oracle": {
+    "legal": 244,
+    "violation": 66
+  },
+  "comparisons": 310
+}

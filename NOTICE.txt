@@ -1,0 +1,2 @@
+Original protocol implementation, simulator, fixtures and checker. All rights reserved.
+Python is separately installed under the PSF license. No third-party code is bundled.

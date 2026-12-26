@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="version" content="Faultline 0.2"><title>Faultline · Replica lab</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#192b31;font:15px/1.48 Arial,"DejaVu Sans",sans-serif}
+main{max-width:1260px;margin:auto;padding:0 4% 38px}header,nav,.row,.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid #c7ceca;margin-bottom:20px}
+h1,h2,h3,p{margin:0}h1{font-weight:750;letter-spacing:-1px;font-size:25px}h1 span{color:#c64122;font-size:24px}
+h2{font-size:clamp(23px,2.6vw,35px);letter-spacing:-.9px;line-height:1.15;max-width:790px;margin:10px 0}
+h3{font-size:17px;margin-bottom:8px}small,code,.mono,output,pre{font-family:Consolas,"DejaVu Sans Mono",monospace}small{font-size:12px;letter-spacing:.35px}
+button,a,select,input{color:inherit;font:inherit;border:1px solid #bbc7c4;border-radius:6px;padding:8px 13px;background:transparent;text-decoration:none;cursor:pointer}
+button:hover,a:hover,select:hover{border-color:#163f44;background:#e4ece5}
+button[aria-pressed=true],#play{background:#183c42;color:white;border-color:#183c42}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e28a27;outline-offset:2px}
+nav,.tools{justify-content:flex-start;margin:0 -4px}nav>*,.tools>*{margin:4px}nav{margin-bottom:16px}
+#tag{color:#42615f;font-weight:bold;letter-spacing:.8px}
+#verdict{background:#ffe1d7;color:#982b12;padding:6px 12px;border-radius:5px;font-weight:bold;letter-spacing:.5px}
+#verdict.good{color:#045b47;background:#d8efe4}
+#explain{max-width:930px;min-height:24px;color:#475b5b}
+.board{background:#102b32;color:#eff7ed;border-radius:13px;padding:18px 20px 13px;margin:16px 0}
+.board button,.board select{border-color:#54747a;background:#1d4249;color:#f5faf3}
+.board button:hover{background:#34555d}
+.board #play{background:#bcf585;color:#152820;font-weight:bold;min-width:108px}
+.board small{color:#bbcfce}#when{font-size:14px;color:#c3f399}
+#scroller{overflow:auto}svg{width:100%;min-width:630px;display:block}svg text{fill:#daebe6;font:12px "DejaVu Sans Mono",monospace}
+#hover{padding:8px 12px;color:#ceece1;background:#1a3940;border-radius:6px;min-height:38px;font-size:13px;overflow-wrap:anywhere}
+input[type=range]{padding:0;accent-color:#326660}#cursor{width:100%;accent-color:#bcf585;margin:10px 0 3px}
+#history{margin:0 -4px 8px;display:flex;flex-wrap:wrap}#history button{padding:10px 16px;margin:4px;text-align:left;flex:1;background:#fffefa;min-width:140px}
+#history button[aria-pressed=true]{border:2px solid #296c65;color:#173635;background:#eff8ee}
+#history strong{display:block;margin-top:6px;font-size:18px}
+.grid{display:grid;grid-template-columns:1.22fr 1fr;gap:16px}article,details{border:1px solid #cfd7d2;border-radius:10px;padding:17px;min-width:0;background:#fbfaf7}
+#before{font-size:14px}#sandbox{border-top:4px solid #18806c}
+label{display:block;margin:6px 0}#cut{width:100%;display:block;margin-top:12px}#model{font-size:14px;margin-top:8px}
+details{margin-top:14px}summary{font-weight:bold;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;max-height:300px;overflow:auto}
+footer{margin-top:18px;color:#435b59}#stats{margin-top:10px}#live{font-weight:bold;color:#076054}
+@media(max-width:680px){main{padding:0 12px 26px}header{margin-bottom:12px}.grid{grid-template-columns:1fr}.board{padding:12px}nav button,button,a,select{font-size:13px;padding:9px}nav{margin-bottom:9px}h2{font-size:24px}.board .row{align-items:flex-start}#scroller svg{min-width:0}#hover{font-size:12px}#tag{font-size:11px}#explain{font-size:14px}.wide{display:none}article{padding:13px}}
+</style></head>
+<body><main>
+<header><h1><span>╱╱</span> Faultline</h1><small class="wide">RAFT &nbsp; / &nbsp; 3 REPLICAS &nbsp; / &nbsp; 0.2</small><button id="lang">简中</button></header>
+<nav><select id="pick" aria-label="Scenario"></select><button id="broken"></button><button id="fixed"></button><button id="native"></button></nav>
+<div class="row"><small id="tag"></small><span id="verdict"></span></div>
+<h2 id="title"></h2><p id="explain"></p>
+<section class="board">
+<div class="row"><div class="tools"><button id="play"></button><button id="reset"></button><button id="step">+1</button></div><output id="when"></output></div>
+<div id="scroller"><svg id="chart" role="group" aria-label="Client and three nodes"></svg></div>
+<div id="hover" class="mono" aria-live="polite"></div>
+<input type="range" id="cursor" min="0" max="200" value="200" aria-label="Time">
+<div class="row"><small id="legend"></small><small id="clock"></small></div>
+</section>
+<div class="grid">
+<article><h3 id="client"></h3><div id="history"></div><div id="before" aria-live="polite"></div></article>
+<article id="sandbox"><small id="live"></small><label for="cut" id="label"></label><input type="range" id="cut" min="8" max="52" value="21"><p id="model" class="mono" aria-live="polite"></p></article>
+</div>
+<details><summary id="messages"></summary><pre id="log"></pre></details>
+<details><summary id="audit"></summary><pre id="snap"></pre></details>
+<footer><div class="row"><small id="stats"></small><a id="download" download="incident.json"></a></div></footer>
+</main><script id="records" type="application/json">/*RECORDS*/</script><script>/*APP*/</script></body></html>
