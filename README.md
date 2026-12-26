@@ -1,5 +1,7 @@
 # Faultline · three replicas, one missing write
 
+[Open Faultline · 在线体验](https://loaff123.github.io/faultline/)
+
 **English** · An isolated, single-partition replication lab. Click Replay, then GET. N2 confirms parcel = north at tick 31. A later read returns an empty value. Select Fixed to keep the same external schedule. The write now has no definitive reply, so this read is consistent. Move the live isolation slider across tick 30 to see why a majority matters. Choose stale read or repeated CAS for two more counterexamples.
 
 Arrows show a selection of protocol messages, with the term and available log index on hover or keyboard focus. Inspect messages includes delivered heartbeats and successful acknowledgements. The cursor filters the timeline. History and verdict show the entire run. Space toggles replay, arrows step and R resets when focus is outside a control. Process log opens recorded events from a separate native experiment. The live slider runs a smaller, one-entry model with fixed elections. It does not drive the native cluster. Save evidence exports the selected reduced incident or process trace. The repository includes original traces too.
